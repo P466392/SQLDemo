@@ -11,6 +11,7 @@ class DBHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
     init { // save context parameter object for later use
         this.context = context
     }
+
     companion object {
         private val DB_NAME = "smt"
         private val DB_VERSION = 1
@@ -19,6 +20,7 @@ class DBHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         val NAME = "name"
         val AGE = "age"
     }
+
     override fun onCreate(db: SQLiteDatabase?) {
         val query = (
                 "CREATE TABLE $TABLE_NAME (" +
@@ -28,12 +30,14 @@ class DBHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
                 )
         db?.execSQL(query) // nullable
     }
+
     // Called when the database needs to be upgraded
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int){
         db!!.execSQL("DROP TABLE IF EXISTS $TABLE_NAME") // non-null assertion.
         //Error if null at compile time
         onCreate(db)
     }
+
     // This method is to add a User record in DB
     fun addUser(name: String, age: String) {
         if (name ==  "" || age == "") { return }
@@ -52,6 +56,7 @@ class DBHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         // close DB
         db.close()
     }
+
     // This method is get all User records from DB
     fun getAllUsers(): ArrayList<User> {
         // create a readable DB variable of our database to read record
@@ -102,6 +107,7 @@ class DBHelper(context: Context, factory: SQLiteDatabase.CursorFactory?) :
         db.close()
         return rows // rows updated
     }
+
     // This method is to recreated DB and tables
     fun recreateDatabaseAndTables() {
     }
